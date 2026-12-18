@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six little envelopes</title>
+<meta name="claude:search" content="A spring gift reveal page with five small numbered pastel envelopes and one big final envelope, sealed with red wax. Open them in order: each flap lifts and an illustrated card slides out describing part of the gift, and the big envelope ends with a shake, a gold glow and a confetti shower. Blush pink with falling cherry blossom petals and French school-style handwriting. Like an advent calendar or a surprise unboxing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Moderne:wght@300;400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1c28;--ink:#f6e3e8;--soft:#c9a7b2;--wax:#c23b57;--leaf:#9cc296;--pen:#2c2328;--paper:#fbf7ef}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.script{font-family:"Playwrite FR Moderne",cursive;font-weight:300}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="bl" viewBox="-12 -12 24 24"><g fill="#f7b6c4" stroke="#e48aa0" stroke-width=".6"><circle cx="0" cy="-6" r="5"/><circle cx="5.7" cy="-1.9" r="5"/><circle cx="3.5" cy="4.9" r="5"/><circle cx="-3.5" cy="4.9" r="5"/><circle cx="-5.7" cy="-1.9" r="5"/></g><circle r="2.3" fill="#c23b57"/></symbol>
+<symbol id="lf" viewBox="-6 -12 12 24"><path d="M0 12 C-7 4 -6 -6 0 -12 C6 -6 7 4 0 12Z" fill="#8fb88a"/></symbol>
+</defs></svg>
+
+<style>
+header{position:relative;z-index:1;text-align:center;padding:clamp(56px,8vw,96px) 16px 8px}
+header h1{font-size:clamp(32px,6vw,52px);line-height:1.3;margin:0 0 12px}
+header .h1b{font-size:.6em}
+header p{margin:0 auto;max-width:32em;text-wrap:balance;color:var(--soft);font-size:17px}
+.branch{position:absolute;top:0;width:clamp(150px,28vw,320px);pointer-events:none}
+.branch.l{left:0}.branch.r{right:0;transform:scaleX(-1)}
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petal{position:absolute;top:-30px;width:14px;height:11px;background:#e28fa3;border-radius:70% 0 70% 0;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
+</style>
+<div class="petals" id="petals"></div>
+<header>
+  <svg class="branch l" viewBox="0 0 300 190" aria-hidden="true">
+    <path d="M-5 16 C70 30 120 22 190 58 C220 74 250 78 292 70 M120 30 C138 60 150 92 182 122 M196 62 C208 40 228 30 252 24" fill="none" stroke="#7a5246" stroke-width="4" stroke-linecap="round"/>
+    <use href="#lf" x="140" y="34" width="12" height="24" transform="rotate(40 146 46)"/><use href="#lf" x="226" y="70" width="12" height="24" transform="rotate(-60 232 82)"/><use href="#lf" x="160" y="92" width="12" height="24" transform="rotate(20 166 104)"/>
+    <use href="#bl" x="60" y="10" width="30" height="30"/><use href="#bl" x="108" y="18" width="24" height="24"/><use href="#bl" x="168" y="40" width="32" height="32"/><use href="#bl" x="240" y="12" width="24" height="24"/><use href="#bl" x="270" y="58" width="26" height="26"/><use href="#bl" x="138" y="70" width="26" height="26"/><use href="#bl" x="172" y="110" width="22" height="22"/>
+  </svg>
+  <svg class="branch r" viewBox="0 0 300 190" aria-hidden="true">
+    <path d="M-5 26 C60 34 110 40 170 70 C200 86 230 100 260 96 M100 42 C120 70 128 96 150 118" fill="none" stroke="#7a5246" stroke-width="4" stroke-linecap="round"/>
+    <use href="#lf" x="120" y="54" width="12" height="24" transform="rotate(30 126 66)"/><use href="#lf" x="214" y="86" width="12" height="24" transform="rotate(-70 220 98)"/>
+    <use href="#bl" x="40" y="20" width="28" height="28"/><use href="#bl" x="150" y="54" width="30" height="30"/><use href="#bl" x="240" y="80" width="28" height="28"/><use href="#bl" x="138" y="104" width="24" height="24"/><use href="#bl" x="92" y="30" width="20" height="20"/>
+  </svg>
+  <h1 class="script">5 Little Envelopes<br><span class="h1b">One Big Surprise</span></h1>
+  <p>For Ginebra.<br>One envelope at a time.<br>Start with number one.</p>
+</header>
+
+<style>
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:36px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(18px,4vw,44px);row-gap:clamp(56px,7vw,80px);padding-top:24px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .env:nth-child(5){grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}}
+.env.big{grid-column:1/-1;justify-self:center;width:min(100%,520px)}
+.env.big .seal{width:18%;box-shadow:0 0 0 4px #e8c27a,0 2px 0 6px #8f2440,0 8px 14px -4px rgb(0 0 0/.4)}
+.env.big.next .e-in{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgb(232 194 122/.35),0 0 44px 10px rgb(232 194 122/.35)}}
+.env{position:relative;aspect-ratio:4/3;border:0;padding:0;background:none;cursor:pointer;perspective:800px;transition:transform .25s}
+.env:hover{transform:translateY(-4px) rotate(-1.5deg)}
+.env:focus-visible{outline:3px solid var(--wax);outline-offset:8px;border-radius:12px}
+.e-in,.e-front,.e-flap{position:absolute;inset:0;border-radius:10px}
+.e-in{background:var(--c2);box-shadow:0 14px 26px -14px rgb(80 20 40/.5)}
+.e-front{background:var(--c1);clip-path:polygon(0 34%,50% 64%,100% 34%,100% 100%,0 100%);z-index:3}
+.e-flap{background:var(--c3);clip-path:polygon(0 0,100% 0,50% 64%);transform-origin:top;z-index:4;transition:transform .7s ease,z-index 0s .35s}
+.seal{position:absolute;left:50%;top:64%;width:23%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0647d,var(--wax) 58%,#8f2440);color:#fff3f5;display:grid;place-items:center;font:400 clamp(15px,3.2vw,26px)/1 "Playwrite FR Moderne",cursive;z-index:5;box-shadow:0 2px 0 #8f2440,0 6px 10px -4px rgb(0 0 0/.35);transition:scale .3s,opacity .3s}
+.peek{position:absolute;left:11%;right:11%;top:8%;height:58%;border-radius:5px;z-index:2;background:#fbf7ef linear-gradient(#ece2d3 1px,transparent 1px) 0 0/100% 9px;transition:translate .6s .3s}
+.env.done .e-flap{transform:rotateX(180deg);z-index:1}
+.env.done .seal{scale:0;opacity:0}
+.env.done .peek{translate:0 -34%}
+.env.locked{cursor:default;opacity:.78}
+.env.locked:hover{transform:none}
+.env.next{animation:nudge 2.8s ease-in-out infinite}
+@keyframes nudge{0%,78%,100%{transform:none}84%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}95%{transform:rotate(-1.5deg)}}
+.lbl{position:absolute;left:0;right:0;top:calc(100% + 12px);text-align:center;font-size:15px;font-weight:600;color:var(--soft)}
+.env.next .lbl{color:var(--wax)}
+</style>
+<main>
+  <div class="grid" id="grid">
+    <button class="env" style="--c1:#f7c9d2;--c2:#e9a9b7;--c3:#f2b8c4" aria-label="Envelope 1"><span class="e-in"></span><span class="peek"></span><span class="e-front"></span><span class="e-flap"></span><span class="seal">1</span><span class="lbl"></span></button>
+    <button class="env" style="--c1:#ddd0f2;--c2:#bfa9e3;--c3:#cfbdec" aria-label="Envelope 2"><span class="e-in"></span><span class="peek"></span><span class="e-front"></span><span class="e-flap"></span><span class="seal">2</span><span class="lbl"></span></button>
+    <button class="env" style="--c1:#fbe6a6;--c2:#ecc96a;--c3:#f5d886" aria-label="Envelope 3"><span class="e-in"></span><span class="peek"></span><span class="e-front"></span><span class="e-flap"></span><span class="seal">3</span><span class="lbl"></span></button>
+    <button class="env" style="--c1:#cfe8d4;--c2:#a6cfb0;--c3:#bddcc4" aria-label="Envelope 4"><span class="e-in"></span><span class="peek"></span><span class="e-front"></span><span class="e-flap"></span><span class="seal">4</span><span class="lbl"></span></button>
+    <button class="env" style="--c1:#fbd2b8;--c2:#efae88;--c3:#f6c09f" aria-label="Envelope 5"><span class="e-in"></span><span class="peek"></span><span class="e-front"></span><span class="e-flap"></span><span class="seal">5</span><span class="lbl"></span></button>
+    <button class="env big" style="--c1:#f6e7c8;--c2:#e3c98f;--c3:#efd9a8" aria-label="The big envelope"><span class="e-in"></span><span class="peek"></span><span class="e-front"></span><span class="e-flap"></span><span class="seal">♥</span><span class="lbl"></span></button>
+  </div>
+</main>
+
+<style>
+.finale{position:relative;z-index:1;text-align:center;padding:24px 16px 8px;display:none}
+.finale.on{display:block}
+.finale h2{font-size:clamp(28px,5vw,44px);line-height:1.3;margin:0 0 6px;font-weight:300}
+.finale p{margin:0;color:var(--soft);font-size:17px}
+footer{position:relative;z-index:1;text-align:center;padding:24px 16px 48px}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 12px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:28px;translate:-50% 20px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .25s,translate .25s;z-index:30;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;translate:-50% 0}
+</style>
+<section class="finale" id="finale">
+  <h2 class="script">This springtime, go to Paris with the one you love</h2>
+  <p>Must be redeemed April 15 – May 31, 2027</p>
+</section>
+<footer><button class="link" id="reset">Start over</button></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgb(42 28 40/.95);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;padding:16px;overflow:hidden}
+.ov.show{opacity:1;visibility:visible;transition:opacity .3s}
+.stage{position:relative;width:min(580px,90vw,calc((100vh - 190px)*4/3));aspect-ratio:4/3;perspective:1200px;translate:0 18%;transition:translate .8s ease}
+.stage .e-in,.stage .e-front,.stage .e-flap{border-radius:14px;transition:transform .7s ease,z-index 0s .35s,opacity .6s,translate .8s ease}
+.stage .seal{font-size:clamp(22px,5vw,40px)}
+.card{position:absolute;left:5%;right:5%;top:5%;bottom:5%;z-index:2;border-radius:6px;container-type:inline-size;transition:transform 1s cubic-bezier(.3,1.15,.5,1);background:#f2eadf linear-gradient(#e4d8c6 1px,transparent 1px) 0 0/14px 14px;box-shadow:0 18px 40px -18px rgb(60 20 30/.45)}
+.card::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,#e4d8c6 1px,transparent 1px) 0 0/14px 14px}
+.stage.open .e-flap{transform:rotateX(180deg);z-index:1}
+.stage.open .seal{scale:0;opacity:0}
+.stage.rise .card{transform:translateY(-80%)}
+.stage.out{translate:0 0}
+.stage.out .card{z-index:6;transform:scale(1.1)}
+.stage.out .e-in,.stage.out .e-front,.stage.out .e-flap{translate:0 70%;opacity:0}
+.paper{position:absolute;inset:6.5%;background:var(--paper);border:1px solid #e4d8c6;color:var(--pen);display:flex;flex-direction:column;align-items:center;padding:4.5cqw 4cqw 3cqw;text-align:center}
+.paper h2{font-size:6.6cqw;line-height:1.35;margin:0;font-weight:300}
+.paper .sub{font-size:3.9cqw;line-height:1.5;margin:.5cqw 0 0}
+.art{width:84%;flex:1;min-height:0;margin-top:1.5cqw;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sprig{position:absolute;width:9cqw;height:9cqw;right:-3cqw;top:-3cqw}
+.x{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:22px;cursor:pointer}
+.ctrl{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 16px;opacity:0;translate:0 10px;transition:opacity .4s,translate .4s;pointer-events:none}
+.ov.ready .ctrl{opacity:1;translate:0 0;pointer-events:auto}
+.btn{min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:none;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--wax);border-color:var(--wax);color:#fff}
+.btn:focus-visible,.x:focus-visible,.link:focus-visible{outline:3px solid var(--wax);outline-offset:3px}
+.burst{position:absolute;left:50%;top:45%;width:14px;height:11px;border-radius:70% 0 70% 0;background:#f4a9b8;animation:burst 2.4s ease-out forwards;pointer-events:none;z-index:7}
+.cf{position:absolute;top:-24px;width:8px;height:14px;border-radius:2px;z-index:7;pointer-events:none;animation:rain linear forwards}
+@keyframes rain{to{transform:translate(var(--dx),112vh) rotate(var(--r))}}
+.ht{position:absolute;bottom:-40px;z-index:7;pointer-events:none;line-height:1;animation:up ease-out forwards}
+@keyframes up{to{transform:translate(var(--dx),-112vh);opacity:0}}
+.stage.shake{animation:shake 1.05s ease-in-out}
+@keyframes shake{0%,100%{rotate:0deg}10%{rotate:-3deg}20%{rotate:3deg}30%{rotate:-4deg}40%{rotate:4deg}50%{rotate:-5deg}60%{rotate:5deg}70%{rotate:-3deg}80%{rotate:3deg}90%{rotate:-1deg}}
+.stage.big .seal{box-shadow:0 0 0 5px #e8c27a,0 3px 0 7px #8f2440,0 10px 18px -4px rgb(0 0 0/.4)}
+.stage.big.out .card{transform:scale(1.16);box-shadow:0 0 0 3px #e8c27a,0 0 70px 14px rgb(232 194 122/.4)}
+@keyframes burst{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--bx),var(--by)) rotate(720deg);opacity:0}}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Opened envelope">
+  <button class="x" id="close" aria-label="Back to envelopes">×</button>
+  <div class="stage" id="stage">
+    <span class="e-in"></span>
+    <div class="card" id="card"></div>
+    <span class="e-front"></span><span class="e-flap"></span><span class="seal" id="bigseal">1</span>
+  </div>
+  <div class="ctrl"><button class="btn" id="back">Back to envelopes</button><button class="btn pri" id="next">Open envelope 2</button></div>
+</div>
+
+<script>
+{
+const pink='#e07a92',tint='#f8d3db',mint='#cfe8d4',butter='#f5d886',leaf='#8fb88a';
+let hw='';
+[52,64,76].forEach(x=>[36,52,68].forEach(y=>hw+=`<rect x="${x}" y="${y}" width="8" height="9"/>`));
+[104,118,132,146,160].forEach(x=>[68,88].forEach(y=>hw+=`<rect x="${x}" y="${y}" width="8" height="10"/>`));
+const cards=[
+ {t:'JetBlue Mint',s:['for two'],a:`<path d="M8 92 C30 100 48 92 60 84 C70 77 66 66 57 70 C49 74 55 88 70 90 C88 92 100 86 108 76 C96 62 86 54 90 42 C94 32 106 32 110 42 C114 32 126 32 130 42 C134 54 122 64 108 76 C122 88 146 86 162 80" stroke="${pink}" stroke-dasharray="4 4"/><g transform="translate(184 72) rotate(-18)" fill="currentColor" stroke="none"><path d="M-18 -2.8 L14 -2.8 Q25 0 14 2.8 L-18 2.8 Z M1 -2 L-9 -21 L-3.5 -21 L10 -2 Z M1 2 L-9 21 L-3.5 21 L10 2 Z M-13 -2 L-19 -10 L-15 -10 L-9 -2 Z M-13 2 L-19 10 L-15 10 L-9 2 Z"/></g><path d="M150 30 q3 -7 10 -4 q5 -6 11 1 q6 0 4 6 h-24 q-4 -3 -1 -3z" fill="#fff"/><path d="M20 40 q3 -6 9 -3 q4 -5 9 1 q5 0 3 5 h-20 q-3 -3 -1 -3z" fill="#fff"/>`},
+ {t:'5 Star Hotel',s:['3 nights’ accommodation'],a:`<text x="70" y="22" font-family="Nunito,sans-serif" font-weight="700" font-size="12" fill="currentColor" stroke="none" text-anchor="middle" letter-spacing="1">HOTEL</text><rect x="44" y="27" width="52" height="84" fill="${tint}"/><rect x="96" y="58" width="80" height="53" fill="#fff"/><text x="136" y="53" font-size="11" fill="#e0a020" stroke="none" text-anchor="middle" letter-spacing="2">★★★★★</text>${hw}<path d="M58 96 L70 87 L82 96 Z" fill="${pink}"/><rect x="63" y="96" width="14" height="15"/><path d="M14 111 H206"/><circle cx="196" cy="98" r="9" fill="${leaf}" stroke="none"/><path d="M196 104 V111"/><circle cx="26" cy="100" r="7" fill="${leaf}" stroke="none"/><path d="M26 105 V111"/>`},
+ {t:'2 Meals at Michelin Star Restaurants',s:[],a:`<g transform="rotate(-9 110 62)"><rect x="84" y="10" width="62" height="96" rx="4" fill="${tint}"/><rect x="77" y="14" width="62" height="96" rx="4" fill="#fffdf8"/><path d="M84 14 V110"/><text x="111" y="58" font-family="'Playwrite FR Moderne',cursive" font-size="14" fill="currentColor" stroke="none" text-anchor="middle">Menu</text><path d="M100 68 H122 M104 73 H118"/></g><path d="M44 28 V50 M38 28 V42 Q38 50 44 50 Q50 50 50 42 V28 M44 50 V104"/><path d="M178 28 Q190 50 180 68 V104"/><path d="M196 52 h14 q0 16 -7 18 q-7 -2 -7 -18z M203 70 V92 M197 92 H209" fill="#fff"/>`},
+ {t:'4 Curated Experiences',s:[],a:`<path d="M18 52 L58 52 L62 110 L14 110 Z" fill="${tint}"/><path d="M29 52 C29 36 47 36 47 52"/><path d="M48 62 L88 62 L92 112 L44 112 Z" fill="#fffdf8"/><path d="M59 62 C59 46 77 46 77 62"/><path d="M82 48 L112 48 L116 110 L78 110 Z" fill="${mint}"/><path d="M90 48 C90 34 104 34 104 48"/><path d="M165 54 L168 22 L171 54" /><rect x="134" y="32" width="22" height="78" fill="#fffdf8"/><rect x="180" y="32" width="22" height="78" fill="#fffdf8"/><rect x="156" y="54" width="24" height="56" fill="#fffdf8"/><path d="M134 40 H156 M180 40 H202 M156 62 H180"/><circle cx="168" cy="74" r="8"/><circle cx="168" cy="74" r="3" fill="${pink}"/><path d="M140 62 V48 Q143 43 146 48 V62 M148 62 V48 Q151 43 154 48 V62 M186 62 V48 Q189 43 192 48 V62 M194 62 V48 Q197 43 200 48 V62"/><path d="M140 110 V98 Q145 90 150 98 V110 M186 110 V98 Q191 90 196 98 V110 M162 110 V96 Q168 86 174 96 V110"/><path d="M8 112 H212"/>`},
+ {t:'$10,000 Furnishing Budget',s:['Can Font Patrona only'],a:`<path d="M58 70 Q58 52 72 52 H148 Q162 52 162 70" fill="${tint}"/><path d="M110 53 V80"/><rect x="50" y="78" width="120" height="20" rx="5" fill="${tint}"/><rect x="42" y="68" width="16" height="32" rx="7" fill="#fffdf8"/><rect x="162" y="68" width="16" height="32" rx="7" fill="#fffdf8"/><path d="M58 100 L55 108 M162 100 L165 108"/><path d="M198 108 V42 M188 108 H208 M198 42 Q190 22 176 24"/><path d="M164 32 L174 18 L184 32 Z" fill="${butter}"/><path d="M170 38 L167 46 M178 38 L181 46" stroke="#e0a020"/><path d="M16 78 H40 M28 78 V108 M21 108 H35"/><path d="M21 64 H35 L33 78 H23 Z" fill="${pink}"/><path d="M28 64 C19 54 19 44 25 38 C29 46 30 56 28 64 C33 52 39 48 43 46 C41 56 35 62 28 64" fill="${leaf}"/><path d="M8 108 H212"/>`},
+ {t:'Paris is for Lovers',s:['especially in the spring','April 15 – May 31, 2027'],a:`<path d="M42 28 q3 -7 10 -4 q5 -6 11 1 q6 0 4 6 h-24 q-4 -3 -1 -3z M150 22 q3 -6 9 -3 q4 -5 9 1 q5 0 3 5 h-20 q-3 -3 -1 -3z" fill="#fff"/><rect x="14" y="88" width="34" height="20" fill="#fffdf8"/><path d="M22 88 Q22 68 31 66 Q40 68 40 88 M31 66 V60 M14 88 Q14 80 18 79 Q22 80 22 88 M40 88 Q40 80 44 79 Q48 80 48 88" fill="#fffdf8"/><rect x="56" y="70" width="34" height="38" fill="#fffdf8"/><path d="M54 70 H92 M56 77 H90 M66 108 V93 Q73 83 80 93 V108"/><path d="M98 108 Q108 84 111 40 M128 108 Q118 84 115 40 M111 40 L113 16 L115 40 M104 86 H122 M108 64 H118 M104 108 Q113 94 122 108 M105 86 L119 64 M121 86 L107 64" /><rect x="138" y="74" width="12" height="34" fill="#fffdf8"/><rect x="162" y="74" width="12" height="34" fill="#fffdf8"/><rect x="150" y="84" width="12" height="24" fill="#fffdf8"/><circle cx="156" cy="93" r="3.5" fill="${pink}"/><path d="M178 108 L194 82 L210 108 Z M186 95 H202 M194 82 V108" fill="#eaf2fb"/><circle cx="96" cy="100" r="6" fill="${leaf}" stroke="none"/><circle cx="132" cy="101" r="5" fill="${leaf}" stroke="none"/><path d="M6 108 H214"/><use href="#bl" x="70" y="24" width="14" height="14"/><use href="#bl" x="186" y="44" width="12" height="12"/><path d="M116 46 c-2 -3 -6 -1 -4 2 l4 4 l4 -4 c2 -3 -2 -5 -4 -2z" fill="${pink}" stroke="${pink}" stroke-width="1" transform="translate(-28 -30)"/>`}
+];
+const KEY='six-envelopes-opened';
+let n=0;try{n=Math.min(6,+localStorage.getItem(KEY)||0)}catch(e){}
+const envs=[...document.querySelectorAll('#grid .env')];
+const $=id=>document.getElementById(id);
+const ov=$('ov'),stage=$('stage'),card=$('card'),seal=$('bigseal'),nextB=$('next'),toast=$('toast');
+const save=()=>{try{localStorage.setItem(KEY,n)}catch(e){}};
+function paint(){
+  envs.forEach((e,i)=>{
+    e.classList.toggle('done',i<n);e.classList.toggle('next',i===n);e.classList.toggle('locked',i>n);
+    e.querySelector('.lbl').textContent=i<n?'Opened':i===n?(i===0?'Open me first':i===5?'The big one':'Open me next'):(i===5?'Save me for last':'');
+  });
+  $('finale').classList.toggle('on',n>=6);
+}
+let tt;
+function say(msg){toast.textContent=msg;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)}
+let timers=[],cur=0,last=null;
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+function open(i){
+  timers.forEach(clearTimeout);timers=[];cur=i;
+  const c=cards[i],env=envs[i],big=i===5,d=big?1100:0;
+  ['--c1','--c2','--c3'].forEach(k=>stage.style.setProperty(k,env.style.getPropertyValue(k)));
+  card.innerHTML=`<div class="paper"><svg class="sprig" viewBox="0 0 24 24"><use href="#bl"/></svg><h2 class="script">${c.t}</h2>${c.s.map(x=>`<p class="script sub">${x}</p>`).join('')}<svg class="art" viewBox="0 0 220 120">${c.a}</svg></div>`;
+  seal.textContent=big?'♥':i+1;
+  stage.className=big?'stage big shake':'stage';ov.classList.remove('ready');ov.classList.add('show');
+  $('close').focus();
+  later(()=>stage.classList.add('open'),350+d);
+  later(()=>stage.classList.add('rise'),1100+d);
+  later(()=>{
+    stage.classList.add('out');
+    if(i===n){n++;save();paint()}
+    if(big){burst(70);confetti();later(confetti,1400);later(hearts,300)}
+  },2100+d);
+  later(()=>{
+    nextB.hidden=i>=5;nextB.textContent=i===4?'Open the big one':`Open envelope ${i+2}`;
+    ov.classList.add('ready');(i<5?nextB:$('back')).focus();
+  },2900+d+(big?800:0));
+}
+function close(){timers.forEach(clearTimeout);ov.classList.remove('show','ready');if(last)last.focus()}
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL=['#f4a9b8','#e8c27a','#cfbdec','#bddcc4','#fff','#e07a92','#bcd5ef'];
+function confetti(){
+  if(still())return;
+  for(let k=0;k<130;k++){
+    const p=document.createElement('span');p.className='cf';
+    p.style.left=Math.random()*100+'%';p.style.background=COL[k%COL.length];
+    p.style.setProperty('--dx',(Math.random()*200-100).toFixed(0)+'px');p.style.setProperty('--r',(360+Math.random()*900).toFixed(0)+'deg');
+    p.style.animationDuration=(2.6+Math.random()*2.2).toFixed(2)+'s';p.style.animationDelay=(Math.random()*1.2).toFixed(2)+'s';
+    if(k%3===0){p.style.width='7px';p.style.height='7px';p.style.borderRadius='50%'}
+    ov.appendChild(p);setTimeout(()=>p.remove(),6500);
+  }
+}
+function hearts(){
+  if(still())return;
+  for(let k=0;k<18;k++){
+    const h=document.createElement('span');h.className='ht';h.textContent='♥';
+    h.style.left=(5+Math.random()*90)+'%';h.style.color=COL[k%3===0?1:k%2?0:5];h.style.fontSize=(16+Math.random()*22).toFixed(0)+'px';
+    h.style.setProperty('--dx',(Math.random()*80-40).toFixed(0)+'px');h.style.animationDuration=(3+Math.random()*2.5).toFixed(2)+'s';h.style.animationDelay=(Math.random()*1.5).toFixed(2)+'s';
+    ov.appendChild(h);setTimeout(()=>h.remove(),7500);
+  }
+}
+function burst(m=44){
+  if(still())return;
+  for(let k=0;k<m;k++){
+    const p=document.createElement('span');p.className='burst';
+    const a=Math.random()*Math.PI*2,d=160+Math.random()*320;
+    p.style.setProperty('--bx',Math.cos(a)*d+'px');p.style.setProperty('--by',Math.sin(a)*d+'px');
+    p.style.background=['#f4a9b8','#f7c9d2','#fff','#e07a92'][k%4];p.style.animationDelay=Math.random()*.3+'s';
+    ov.appendChild(p);setTimeout(()=>p.remove(),3000);
+  }
+}
+envs.forEach((e,i)=>e.addEventListener('click',()=>{
+  if(i>n){say(i===5?'Save this one for last':`Open envelope ${n+1} first`);return}
+  last=e;open(i);
+}));
+$('close').addEventListener('click',close);
+$('back').addEventListener('click',close);
+nextB.addEventListener('click',()=>{last=envs[cur+1];open(cur+1)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ov.classList.contains('show'))close()});
+$('reset').addEventListener('click',()=>{n=0;save();paint();window.scrollTo({top:0,behavior:'smooth'})});
+const pet=$('petals');
+pet.innerHTML=Array.from({length:16},()=>`<span class="petal" style="left:${Math.random()*100}%;--dx:${(Math.random()*160-80).toFixed(0)}px;animation-duration:${(9+Math.random()*8).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s;scale:${(.6+Math.random()*.7).toFixed(2)}"></span>`).join('');
+paint();
+}
+</script>
+</body>
+</html>
