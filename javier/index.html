@@ -224,7 +224,9 @@ async function play(id){
  const btn=document.querySelector(`.sleeve[data-id="${id}"]`);
  const inner=btn.querySelector(".vinyl");
  inner.classList.add("out");
- await wait(500);
+ const dr=$("deck").getBoundingClientRect(),offscreen=dr.top<0||dr.bottom>innerHeight;
+ if(offscreen)$("deck").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+ await wait(offscreen?800:500);
  /* fly the record from the sleeve to the platter */
  const s=inner.getBoundingClientRect(),slot=$("slot"),t=slot.getBoundingClientRect();
  const fly=document.createElement("div");fly.className="fly";
