@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Javier's Records</title>
+<title>The Javotsan Collection</title>
 <meta name="claude:search" content="A glowing digital record player that plays voice notes. Record sleeves sit along the top; tap one and a black vinyl record lifts out, glides onto a round colour-shifting turntable, the needle lowers and a recorded message plays. Each record label carries a taped polaroid with a handwritten caption. A fourth sleeve unlocks after all three; a card slides out of it with a photo and a gift message.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Monoton&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .room::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(55% 45% at 12% 15%,hsl(var(--h1) 95% 86% / .9),transparent 70%),radial-gradient(50% 45% at 90% 25%,hsl(var(--h2) 95% 85% / .85),transparent 70%),radial-gradient(60% 50% at 75% 95%,hsl(calc(var(--h1) + 120) 90% 87% / .85),transparent 70%),radial-gradient(55% 45% at 10% 90%,hsl(calc(var(--h2) + 160) 90% 88% / .8),transparent 70%)}
 header{text-align:center}
 .sign{display:inline-block;max-width:100%;background:#120f14;border:6px solid #2b2520;border-radius:16px;padding:clamp(16px,3vw,28px) clamp(18px,4vw,44px);box-shadow:0 18px 40px rgba(40,30,60,.3),0 0 0 2px rgba(255,61,127,.55),0 0 26px rgba(255,42,109,.55),0 0 60px rgba(16,184,255,.35),inset 0 0 30px rgba(0,0,0,.8)}
-.sign h1{font:400 clamp(30px,6.6vw,66px)/1.15 Monoton,"Bebas Neue",sans-serif;color:#fff4f8;text-shadow:0 0 2px #fff,0 0 6px #fff,0 0 12px #ff3d7f,0 0 24px #ff2a6d,0 0 42px #ff1f5a,0 0 70px #ff1f5a,0 0 110px #ff0f4f;animation:hum 6s infinite}
+.sign h1{font:400 clamp(24px,6vw,60px)/1.15 Monoton,"Bebas Neue",sans-serif;color:#fff4f8;text-shadow:0 0 2px #fff,0 0 6px #fff,0 0 12px #ff3d7f,0 0 24px #ff2a6d,0 0 42px #ff1f5a,0 0 70px #ff1f5a,0 0 110px #ff0f4f;animation:hum 6s infinite}
 .sign h1 em{display:block;font-style:normal;color:#f2feff;text-shadow:0 0 2px #fff,0 0 6px #fff,0 0 12px #22d8ff,0 0 26px #10b8ff,0 0 46px #0a8cff,0 0 74px #0a8cff,0 0 110px #0070ff}
 @keyframes hum{0%,91%,100%{opacity:1}92%{opacity:.55}93%{opacity:1}95%{opacity:.7}96%{opacity:1}}
 header p{font:clamp(16px,2.4vw,21px)/1.35 "Special Elite",monospace;margin:18px 0 0;color:var(--ink)}
@@ -52,9 +52,14 @@ header p{font:clamp(16px,2.4vw,21px)/1.35 "Special Elite",monospace;margin:18px 
 .jk{position:absolute;inset:0;z-index:1;border-radius:2px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;padding:8%;text-align:left;
  background:radial-gradient(circle at 50% 50%,transparent 0 39%,rgba(0,0,0,.12) 40%,transparent 42%),linear-gradient(160deg,rgba(255,255,255,.16),transparent 45%,rgba(0,0,0,.22)),var(--jc);
  box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.1)}
-.jk b{font:400 clamp(15px,3.6vw,32px)/.95 "Bebas Neue",Impact,sans-serif;color:#f6f1e8}
+.jk .cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.jk .cv.wide{inset:auto 0 0 0;height:60%;object-position:50% 40%}
+.jk .sh{position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.55),transparent 45%)}
+.jk .cv~.sh{display:block}.jk .sh{display:none}
+.jk b{text-shadow:0 1px 6px rgba(0,0,0,.45);font:400 clamp(15px,3.6vw,32px)/.95 "Bebas Neue",Impact,sans-serif;color:#f6f1e8}
 .jk small{font:clamp(9px,1.4vw,12px)/1.2 "Special Elite",monospace;color:rgba(246,241,232,.8);margin-top:2px}
-.stk{position:absolute;right:6%;top:24%;width:clamp(34px,7vw,58px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;font:400 clamp(9px,1.6vw,13px)/.9 "Bebas Neue",sans-serif;color:#15120f;background:#ff5e2b;transform:rotate(12deg);box-shadow:0 2px 4px rgba(0,0,0,.35);padding:4px}
+.stk{position:absolute;z-index:4;right:-7%;top:-9%;width:clamp(34px,7vw,58px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;font:400 clamp(9px,1.6vw,13px)/.9 "Bebas Neue",sans-serif;color:#15120f;background:#ff5e2b;transform:rotate(12deg);box-shadow:0 2px 4px rgba(0,0,0,.35);padding:4px}
+.jk .stk{top:7%;right:5%;width:30%;transform:rotate(10deg)}
 .stk.g{background:#b8ff3c}.stk.p{background:#ff7ad1}.stk.w{background:#f3efe6}
 .front{position:absolute;left:0;right:0;bottom:-18px;height:calc((min(820px,100vw - 32px) - 3*clamp(10px,2.6vw,24px) - 2*clamp(10px,2.5vw,22px))/4*.3 + 18px);z-index:5;pointer-events:none;border-radius:4px 4px 8px 8px;
  background:linear-gradient(rgba(0,0,0,.25),transparent 12%),repeating-linear-gradient(180deg,transparent 0 31%,rgba(40,18,4,.55) 31% 33%),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 3px,transparent 3px 11px),linear-gradient(#b5793f,#8c5627);
@@ -67,8 +72,8 @@ header p{font:clamp(16px,2.4vw,21px)/1.35 "Special Elite",monospace;margin:18px 
 </style>
 <main class="room">
 <header>
-  <div class="sign"><h1>Javier's <em>Records</em></h1></div>
-  <p>You taught us to listen. Pick a record.</p>
+  <div class="sign"><h1>The Javotsan <em>Collection</em></h1></div>
+  <p>Choose a record.</p>
 </header>
 
 <div class="crate"><div id="crate" style="display:contents"></div></div>
@@ -154,7 +159,7 @@ footer{text-align:center;color:var(--dim);font-family:"Special Elite",monospace;
  </div>
 </div>
 
-<footer>Placeholder photos and sound for now. The real ones go in when they arrive.</footer>
+<footer>Placeholder sound for now. The voice notes go in when they arrive.</footer>
 </main>
 
 <script>
@@ -187,7 +192,7 @@ function draw(){
   const locked=k.bonus&&!done,isCur=cur&&cur.id===k.id;
   const stk=locked?["Locked","w"]:isCur?["Now playing","g"]:k.bonus?["Open me last","p"]:null;
   return `<button class="sleeve${locked?" locked":""}${isCur?" playing":""}" data-id="${k.id}" aria-label="${k.name}${k.side?", "+k.side:""}${locked?", locked":""}">
-   ${k.bonus?`<div class="vinyl peek"><span>For Dad</span></div>`:vinyl(k,isCur?"gone":"")}<div class="jk" style="--jc:${k.jc}"><b>${k.name}</b>${k.side?`<small>${k.side}</small>`:""}${stk?`<span class="stk ${stk[1]}">${stk[0]}</span>`:""}</div></button>`;
+   ${k.bonus?`<div class="vinyl peek"><span>For Dad</span></div>`:vinyl(k,isCur?"gone":"")}<div class="jk" style="--jc:${k.jc}">${k.bonus?`<img class="cv wide" alt="" data-src="photos/all.jpg">`:`<img class="cv" alt="" data-src="photos/${k.id}.jpg"><i class="sh"></i>`}<b>${k.name}</b>${k.side?`<small>${k.side}</small>`:""}${stk&&k.bonus?`<span class="stk ${stk[1]}">${stk[0]}</span>`:""}</div>${stk&&!k.bonus?`<span class="stk ${stk[1]}">${stk[0]}</span>`:""}</button>`;
  }).join("");
  loadPhotos($("crate"));
 }
