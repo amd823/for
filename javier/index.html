@@ -224,11 +224,15 @@ async function play(id){
  const btn=document.querySelector(`.sleeve[data-id="${id}"]`);
  const inner=btn.querySelector(".vinyl");
  inner.classList.add("out");
- const dr=$("deck").getBoundingClientRect(),offscreen=dr.top<0||dr.bottom>innerHeight;
- if(offscreen)$("deck").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
- await wait(offscreen?800:500);
+ await wait(500);
  /* fly the record from the sleeve to the platter */
- const s=inner.getBoundingClientRect(),slot=$("slot"),t=slot.getBoundingClientRect();
+ const s=inner.getBoundingClientRect(),slot=$("slot"),t0r=$("slot").getBoundingClientRect(),dr=$("deck").getBoundingClientRect();
+ /* if the turntable isn't fully on screen, glide the page down while the record travels */
+ const y0=scrollY,maxY=document.documentElement.scrollHeight-innerHeight;
+ const yT=(dr.top<0||dr.bottom>innerHeight)?Math.max(0,Math.min(maxY,y0+dr.top+dr.height/2-innerHeight/2)):y0;
+ const t={left:t0r.left,top:t0r.top-(yT-y0),width:t0r.width,height:t0r.height};
+ if(yT!==y0){const st=performance.now(),D=reduce?0:1100,ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+  const step=n=>{const k=D?Math.min(1,(n-st)/D):1;scrollTo(0,y0+(yT-y0)*ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);}
  const fly=document.createElement("div");fly.className="fly";
  Object.assign(fly.style,{left:s.left+"px",top:s.top+"px",width:s.width+"px",height:s.height+"px"});
  fly.innerHTML=vinyl(k);loadPhotos(fly);document.body.appendChild(fly);
