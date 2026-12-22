@@ -139,12 +139,14 @@ button:hover,button:focus-visible{background:var(--gold);color:#0b0b0b;outline:n
     show('film');
     vid.currentTime = 0;
     vid.playbackRate = 1.2;
-    vid.play().catch(finish);
+    vid.play().catch(() => { sync(); }); // if the phone blocks it, the play button shows and a tap starts it
   };
   const finish = () => { vid.pause(); show('end'); $('end').scrollTop = 0; };
 
-  $('open').addEventListener('click', () => { startSong(); quote(); fallback(); });
-  $('again').addEventListener('click', () => { startSong(); quote(); fallback(); });
+  // Phones only let a video play after a tap, so unlock it during the opening tap.
+  const unlock = () => { const p = vid.play(); if (p) p.then(() => { vid.pause(); vid.currentTime = 0; }).catch(() => {}); };
+  $('open').addEventListener('click', () => { unlock(); startSong(); quote(); fallback(); });
+  $('again').addEventListener('click', () => { unlock(); startSong(); quote(); fallback(); });
   vid.addEventListener('ended', finish);
   song.addEventListener('timeupdate', () => { if (song.duration && song.duration - song.currentTime < 4 && !fadeTimer) fadeOutSong(); });
   song.addEventListener('play', () => { fadeTimer = 0; });
