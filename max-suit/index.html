@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>For Max</title>
+<meta name="claude:search" content="A short gift reveal page in black and gold set to music. It opens on a quote about self-understanding, plays a menswear film, then ends on a made-to-measure card and a personal note. Like a cinematic gift card or invitation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--gold:#c9a961;--ink:#ece5d3;--bg:#0b0b0b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.6 'Inter Tight','Helvetica Neue',Arial,sans-serif}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s}
+.scene.on{opacity:1;visibility:visible;transition:opacity 1.2s ease,visibility 0s}
+.small{font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--gold)}
+button{font:600 13px 'Inter Tight',sans-serif;letter-spacing:.2em;color:var(--gold);background:none;border:1px solid var(--gold);padding:16px 34px;min-height:48px;cursor:pointer}
+button:hover,button:focus-visible{background:var(--gold);color:#0b0b0b;outline:none}
+#mute{position:fixed;top:16px;left:16px;z-index:9;width:44px;height:44px;padding:0;display:none;place-items:center;border-color:rgba(201,169,97,.5)}
+#mute.show{display:grid}
+#mute svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<button id="mute" type="button" aria-label="Mute music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path id="waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"></path></svg></button>
+
+<style>
+#door h2{margin:0 0 48px;font-weight:700;font-size:clamp(40px,10vw,64px);letter-spacing:.04em;line-height:1}
+</style>
+<section id="door" class="scene on" aria-label="Open">
+  <p class="small" style="margin:0 0 20px">A GIFT FOR</p>
+  <h2>MAX</h2>
+  <button id="open" type="button">TAP TO OPEN</button>
+</section>
+
+<style>
+#intro blockquote{margin:0 0 24px;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(26px,5.5vw,44px);line-height:1.1;max-width:20ch;color:var(--ink)}
+#intro .small{margin:0}
+#intro{transition:opacity .6s ease,visibility 0s .6s}
+#intro.on{transition:opacity 1.8s ease .7s,visibility 0s}
+#door{transition:opacity .9s ease,visibility 0s .9s}
+#film.on{transition:opacity .6s ease,visibility 0s}
+</style>
+<section id="intro" class="scene" aria-label="Opening quote">
+  <blockquote>“You have to understand yourself before you can make other people understand you.”</blockquote>
+  <p class="small">— TOM FORD</p>
+</section>
+
+<style>
+#film{padding:0;background:#000}
+#film video{width:100%;height:100%;object-fit:contain;background:#000}
+#skip{position:absolute;right:16px;top:16px;padding:10px 18px;font-size:11px;border-color:rgba(201,169,97,.5)}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:28px 16px 18px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+#pp{width:48px;height:48px;padding:0;display:grid;place-items:center;flex:none;border-color:rgba(201,169,97,.5)}
+#pp svg{width:16px;height:16px;fill:currentColor}
+#seek{flex:1;accent-color:var(--gold);height:44px;cursor:pointer}
+#time{font:500 12px 'Inter Tight',sans-serif;color:var(--gold);flex:none;min-width:84px;text-align:right}
+</style>
+<section id="film" class="scene" aria-label="Film">
+  <video id="vid" src="suits.mp4" playsinline muted preload="auto"></video>
+  <div id="bar">
+    <button id="pp" type="button" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="ppIcon" d="M3 2h3v12H3zM10 2h3v12h-3z"></path></svg></button>
+    <input id="seek" type="range" min="0" max="55.3" step="0.1" value="0" aria-label="Video position">
+    <span id="time">0:00 / 0:55</span>
+  </div>
+</section>
+
+<style>
+#end{justify-content:flex-start;overflow-y:auto;padding:0;background:#0b0b0b}
+#end .card{width:100%;background:#a9a8a4;display:flex;justify-content:center}
+#end .frame{position:relative;width:100%;max-width:1400px;container-type:inline-size}
+#end .frame img{display:block;width:100%;height:auto}
+#end .mtm{position:absolute;left:5.5%;bottom:13%;margin:0;max-width:40%;font-weight:700;font-size:4.1cqw;line-height:1;letter-spacing:.005em;color:#111;white-space:nowrap}
+#end .words{max-width:560px;padding:56px 24px 80px;opacity:0;transform:translateY(16px);transition:opacity 1.4s ease 1.6s,transform 1.4s ease 1.6s}
+#end.on .words{opacity:1;transform:none}
+#end h1{margin:0 0 16px;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(32px,7vw,46px);line-height:1.05;color:var(--gold)}
+#end .invite{font-weight:300;font-size:18px;line-height:1.6;margin:0 0 40px;color:#cfc8b6}
+#end .rule{width:40px;height:1px;background:var(--gold);margin:0 auto 40px}
+#end .note{text-align:left;font-size:18px}
+#end .note p{margin:0 0 18px}
+#end .note .hi,#end .note .sig{font-weight:700;text-transform:uppercase;font-size:22px;letter-spacing:.02em;color:var(--gold)}
+#end .note .sig{margin-top:28px}
+#end .tk{color:#8a8578;letter-spacing:.1em}
+#again{margin-top:48px}
+</style>
+<section id="end" class="scene" aria-label="Your gift">
+  <div class="card"><div class="frame"><img src="made-to-measure-clean.jpg" alt="A man in a black pinstripe double-breasted suit"><p class="mtm">MADE TO MEASURE</p></div></div>
+  <div class="words">
+    <h1>Mr. Max Ferreira</h1>
+    <p class="invite">is requested at a private appointment at the Tom Ford Atelier for the fitting of his first made-to-measure suit.</p>
+    <div class="rule"></div>
+    <div class="note">
+      <p class="hi">Max,</p>
+      <p class="tk">TK TK TK TK TK TK TK TK TK TK TK</p>
+      <p class="sig">Love, Dad</p>
+    </div>
+    <button id="again" type="button">WATCH AGAIN</button>
+  </div>
+</section>
+
+<audio id="song" src="song.mp3" preload="auto"></audio>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const vid = $('vid'), song = $('song'), mute = $('mute');
+  let introTimer = 0, fadeTimer = 0;
+  const show = id => { for (const s of document.querySelectorAll('.scene')) s.classList.toggle('on', s.id === id); };
+
+  const startSong = () => {
+    clearInterval(fadeTimer);
+    song.currentTime = 0;
+    song.volume = 1;
+    song.play().catch(() => {});
+    mute.classList.add('show');
+  };
+  const fadeOutSong = () => {
+    clearInterval(fadeTimer);
+    fadeTimer = setInterval(() => {
+      song.volume = Math.max(0, song.volume - 0.05);
+      if (song.volume === 0) { clearInterval(fadeTimer); song.pause(); }
+    }, 150);
+  };
+
+  // song.mp3 starts at 2.06s of the original track; the first sung word lands at 9.44s here.
+  const VOCALS = 9.44, FADE = 0.6;
+  let waiting = false;
+  const quote = () => { show('intro'); waiting = true; };
+  song.addEventListener('timeupdate', () => {
+    if (waiting && song.currentTime >= VOCALS - FADE) { waiting = false; film(); }
+  });
+  const fallback = () => { clearTimeout(introTimer); introTimer = setTimeout(() => { if (waiting) { waiting = false; film(); } }, (VOCALS - FADE) * 1000 + 800); };
+  let filmStart = 0;
+  const film = () => {
+    clearTimeout(introTimer); waiting = false;
+    filmStart = song.currentTime;
+    show('film');
+    vid.currentTime = 0;
+    vid.playbackRate = 1.2;
+    vid.play().catch(finish);
+  };
+  const finish = () => { vid.pause(); show('end'); $('end').scrollTop = 0; };
+
+  $('open').addEventListener('click', () => { startSong(); quote(); fallback(); });
+  $('again').addEventListener('click', () => { startSong(); quote(); fallback(); });
+  vid.addEventListener('ended', finish);
+  song.addEventListener('timeupdate', () => { if (song.duration && song.duration - song.currentTime < 4 && !fadeTimer) fadeOutSong(); });
+  song.addEventListener('play', () => { fadeTimer = 0; });
+
+  mute.addEventListener('click', () => {
+    song.muted = !song.muted;
+    $('waves').style.display = song.muted ? 'none' : '';
+    mute.setAttribute('aria-label', song.muted ? 'Unmute music' : 'Mute music');
+  });
+
+  const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const seek = $('seek'), icon = $('ppIcon'), pp = $('pp');
+  const PAUSE = 'M3 2h3v12H3zM10 2h3v12h-3z', PLAY = 'M4 2l10 6-10 6z';
+  const sync = () => { const p = vid.paused; icon.setAttribute('d', p ? PLAY : PAUSE); pp.setAttribute('aria-label', p ? 'Play' : 'Pause'); };
+  vid.addEventListener('loadedmetadata', () => { seek.max = vid.duration; });
+  vid.addEventListener('timeupdate', () => { seek.value = vid.currentTime; $('time').textContent = fmt(vid.currentTime) + ' / ' + fmt(vid.duration || 55); });
+  vid.addEventListener('play', sync);
+  vid.addEventListener('pause', sync);
+  pp.addEventListener('click', () => {
+    if (vid.paused) { vid.play().catch(() => {}); song.play().catch(() => {}); }
+    else { vid.pause(); song.pause(); }
+  });
+  vid.addEventListener('click', () => pp.click());
+  seek.addEventListener('input', () => {
+    vid.currentTime = +seek.value;
+    // keep the music in step: the film runs at 1.2x from the moment it started
+    song.currentTime = Math.min(filmStart + vid.currentTime / 1.2, (song.duration || 120) - 0.5);
+  });
+}
+</script>
+</body>
+</html>
