@@ -58,6 +58,29 @@ button{font:inherit}
 </header>
 
 <style>
+.reviews{padding:44px 0 36px;border-bottom:1px solid var(--line)}
+.reviews .k{text-align:center;color:var(--coral);font-weight:800;font-size:14px;letter-spacing:.08em;margin-bottom:26px}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;max-width:1000px;margin:0 auto}
+.quotes figure{margin:0;text-align:center;position:relative;padding:0 34px}
+.quotes figure::before,.quotes figure::after{content:"";position:absolute;top:6px;bottom:6px;width:22px;border:2px solid var(--sand);opacity:.35}
+.quotes figure::before{left:0;border-right:0;border-radius:40px 0 0 40px}
+.quotes figure::after{right:0;border-left:0;border-radius:0 40px 40px 0}
+.quotes blockquote{margin:0;font-family:Oswald,sans-serif;font-weight:500;font-size:clamp(22px,2.6vw,30px);line-height:1.2}
+.quotes figcaption{margin-top:10px;font-size:14px;font-weight:600;color:var(--soft)}
+.quotes figcaption b{color:var(--sand);letter-spacing:.06em}
+@media(max-width:700px){.quotes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="reviews" aria-label="Reviews">
+  <div class="wrap">
+    <div class="k">The reviews are in</div>
+    <div class="quotes">
+      <figure><blockquote>“Widely considered the top dog of surf schools.”</blockquote><figcaption><b>OUTSIDE</b> · on Surf Simply</figcaption></figure>
+      <figure><blockquote>“A cult following for its unique, analytical style.”</blockquote><figcaption><b>OUTSIDE</b> · on Surf Simply</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
 #screen{display:none;padding:40px 0 30px}
 #screen.on{display:block}
 .frame{background:#000;border-radius:8px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)}
@@ -105,7 +128,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
       <div class="main">
         <span class="admit">ADMIT TWO</span>
         <h2>Hell Week</h2>
-        <p class="sub">A Surf Simply production</p>
+        <p class="sub">A Surf Simply Production</p>
         <div class="grid">
           <div><small>Starring</small><b>Max Ferreira &amp; Javier Ferreira</b></div>
           <div><small>Location</small><b>Surf Simply · Nosara, Costa Rica</b></div>
