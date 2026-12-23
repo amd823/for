@@ -176,11 +176,11 @@ const cards=[
  {t:'Paris is for Lovers',s:['especially in the spring','April 15 – May 31, 2027'],a:`<path d="M42 28 q3 -7 10 -4 q5 -6 11 1 q6 0 4 6 h-24 q-4 -3 -1 -3z M150 22 q3 -6 9 -3 q4 -5 9 1 q5 0 3 5 h-20 q-3 -3 -1 -3z" fill="#fff"/><rect x="14" y="88" width="34" height="20" fill="#fffdf8"/><path d="M22 88 Q22 68 31 66 Q40 68 40 88 M31 66 V60 M14 88 Q14 80 18 79 Q22 80 22 88 M40 88 Q40 80 44 79 Q48 80 48 88" fill="#fffdf8"/><rect x="56" y="70" width="34" height="38" fill="#fffdf8"/><path d="M54 70 H92 M56 77 H90 M66 108 V93 Q73 83 80 93 V108"/><path d="M98 108 Q108 84 111 40 M128 108 Q118 84 115 40 M111 40 L113 16 L115 40 M104 86 H122 M108 64 H118 M104 108 Q113 94 122 108 M105 86 L119 64 M121 86 L107 64" /><rect x="138" y="74" width="12" height="34" fill="#fffdf8"/><rect x="162" y="74" width="12" height="34" fill="#fffdf8"/><rect x="150" y="84" width="12" height="24" fill="#fffdf8"/><circle cx="156" cy="93" r="3.5" fill="${pink}"/><path d="M178 108 L194 82 L210 108 Z M186 95 H202 M194 82 V108" fill="#eaf2fb"/><circle cx="96" cy="100" r="6" fill="${leaf}" stroke="none"/><circle cx="132" cy="101" r="5" fill="${leaf}" stroke="none"/><path d="M6 108 H214"/><use href="#bl" x="70" y="24" width="14" height="14"/><use href="#bl" x="186" y="44" width="12" height="12"/><path d="M116 46 c-2 -3 -6 -1 -4 2 l4 4 l4 -4 c2 -3 -2 -5 -4 -2z" fill="${pink}" stroke="${pink}" stroke-width="1" transform="translate(-28 -30)"/>`}
 ];
 const KEY='six-envelopes-opened';
-let n=0;try{n=Math.min(6,+localStorage.getItem(KEY)||0)}catch(e){}
+let n=0;try{localStorage.removeItem(KEY)}catch(e){}
 const envs=[...document.querySelectorAll('#grid .env')];
 const $=id=>document.getElementById(id);
 const ov=$('ov'),stage=$('stage'),card=$('card'),seal=$('bigseal'),nextB=$('next'),toast=$('toast');
-const save=()=>{try{localStorage.setItem(KEY,n)}catch(e){}};
+const save=()=>{};
 function paint(){
   envs.forEach((e,i)=>{
     e.classList.toggle('done',i<n);e.classList.toggle('next',i===n);e.classList.toggle('locked',i>n);
