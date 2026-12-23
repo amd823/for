@@ -127,6 +127,12 @@ footer{position:relative;z-index:1;text-align:center;padding:24px 16px 48px}
 .sprig{position:absolute;width:9cqw;height:9cqw;right:-3cqw;top:-3cqw}
 .x{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:22px;cursor:pointer}
 .ctrl{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 16px;opacity:0;translate:0 10px;transition:opacity .4s,translate .4s;pointer-events:none}
+.note{position:absolute;left:0;right:0;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 66px);text-align:center;padding:0 16px;opacity:0;translate:0 12px;transition:opacity .9s,translate .9s;pointer-events:none;z-index:8}
+.note p{margin:0;color:var(--soft);font-size:16px}
+.note .nt{font-size:clamp(20px,3.6vw,30px);line-height:1.4;margin:0 0 6px;color:var(--ink)}
+.ov.fin .note{opacity:1;translate:0 0}
+.stage.big{width:min(560px,84vw,calc((100vh - 380px)*4/3))}
+.stage.big.out{translate:0 -12%}
 .ov.ready .ctrl{opacity:1;translate:0 0;pointer-events:auto}
 .btn{min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:none;font-weight:700;cursor:pointer}
 .btn.pri{background:var(--wax);border-color:var(--wax);color:#fff}
@@ -149,6 +155,7 @@ footer{position:relative;z-index:1;text-align:center;padding:24px 16px 48px}
     <div class="card" id="card"></div>
     <span class="e-front"></span><span class="e-flap"></span><span class="seal" id="bigseal">1</span>
   </div>
+  <div class="note" id="note"><p class="script nt">This springtime, go to Paris with the one you love</p><p>Must be redeemed April 15 – May 31, 2027</p></div>
   <div class="ctrl"><button class="btn" id="back">Back to envelopes</button><button class="btn pri" id="next">Open envelope 2</button></div>
 </div>
 
@@ -189,21 +196,21 @@ function open(i){
   ['--c1','--c2','--c3'].forEach(k=>stage.style.setProperty(k,env.style.getPropertyValue(k)));
   card.innerHTML=`<div class="paper"><svg class="sprig" viewBox="0 0 24 24"><use href="#bl"/></svg><h2 class="script">${c.t}</h2>${c.s.map(x=>`<p class="script sub">${x}</p>`).join('')}<svg class="art" viewBox="0 0 220 120">${c.a}</svg></div>`;
   seal.textContent=big?'♥':i+1;
-  stage.className=big?'stage big shake':'stage';ov.classList.remove('ready');ov.classList.add('show');
+  stage.className=big?'stage big shake':'stage';ov.classList.remove('ready','fin');ov.classList.add('show');
   $('close').focus();
   later(()=>stage.classList.add('open'),350+d);
   later(()=>stage.classList.add('rise'),1100+d);
   later(()=>{
     stage.classList.add('out');
     if(i===n){n++;save();paint()}
-    if(big){burst(70);confetti();later(confetti,1400);later(hearts,300)}
+    if(big){burst(70);confetti();later(confetti,1400);later(hearts,300);later(()=>ov.classList.add('fin'),1300)}
   },2100+d);
   later(()=>{
     nextB.hidden=i>=5;nextB.textContent=i===4?'Open the big one':`Open envelope ${i+2}`;
     ov.classList.add('ready');(i<5?nextB:$('back')).focus();
   },2900+d+(big?800:0));
 }
-function close(){timers.forEach(clearTimeout);ov.classList.remove('show','ready');if(last)last.focus()}
+function close(){timers.forEach(clearTimeout);ov.classList.remove('show','ready','fin');if(last)last.focus()}
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COL=['#f4a9b8','#e8c27a','#cfbdec','#bddcc4','#fff','#e07a92','#bcd5ef'];
 function confetti(){
