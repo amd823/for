@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hell Week</title>
-<meta name="claude:search" content="A movie-premiere style page for a surprise gift: a dark poster screen with a play button, a full-width trailer, and a ticket that appears when the trailer ends. Olive-black, sand and coral, with tall condensed headline type, like a cinema's now-playing page.">
+<meta name="claude:search" content="A movie-premiere style page for a surprise gift: it opens on a full-screen trailer with a tap-to-play button, then fades into a poster page with reviews and a ticket. Olive-black, sand and coral, with tall condensed headline type, like a cinema's now-playing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -17,16 +17,39 @@ button{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="intro">
+<style>
+body.intro{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity .9s ease}
+#intro.out{opacity:0;pointer-events:none}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#start{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:22px;background:#000;border:0;color:var(--sand);cursor:pointer;padding:20px;text-align:center}
+
+#start>*{position:relative}
+#start i{width:110px;height:110px;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,90,54,.6);animation:pulse 2.2s infinite}
+#start i::before{content:"";border-left:34px solid #fff;border-top:21px solid transparent;border-bottom:21px solid transparent;margin-left:8px}
+#start b{font-family:Oswald,sans-serif;font-weight:500;font-size:clamp(26px,4vw,40px);letter-spacing:.01em}
+#start small{font-size:15px;color:var(--soft)}
+#start:focus-visible{outline:3px solid var(--sand);outline-offset:-8px}
+#intro.playing #start{display:none}
+#skipit{position:absolute;right:18px;bottom:18px;background:rgba(0,0,0,.55);color:var(--sand);border:1px solid rgba(239,228,204,.35);border-radius:30px;padding:10px 18px;font-size:15px;cursor:pointer;min-height:44px;display:none}
+#intro.playing #skipit{display:block}
+#skipit:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+</style>
+<div id="intro" role="dialog" aria-label="Trailer">
+  <video id="vid" src="trailer.mp4" playsinline preload="auto"></video>
+  <button id="start" type="button"><i aria-hidden="true"></i><b>Watch the Trailer</b><small>Sound on</small></button>
+  <button id="skipit" type="button">Skip ›</button>
+</div>
 
 <style>
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:84svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
 .hero img{position:absolute;top:0;right:0;width:64%;max-width:1440px;height:100%;object-fit:cover;object-position:55% 45%;z-index:-2;transform:scale(1.06);animation:drift 18s ease-in-out infinite alternate}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 36%,rgba(20,22,13,.75) 46%,rgba(20,22,13,.1) 62%,transparent 80%),linear-gradient(180deg,transparent 70%,var(--bg) 100%)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .8 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
 .hero .copy{max-width:600px}
 @keyframes drift{to{transform:scale(1.1)}}
-.hero .wrap{width:100%;padding-top:80px;padding-bottom:64px}
+.hero .wrap{width:100%;padding-top:56px;padding-bottom:28px}
 .tag{display:inline-block;color:var(--coral);font-weight:800;font-size:14px;letter-spacing:.08em;margin-bottom:14px}
 .hero h1{font-size:clamp(84px,12vw,190px);letter-spacing:-.01em;line-height:.92}
 .tagline{font-family:Oswald,sans-serif;font-weight:500;font-size:clamp(22px,3.4vw,38px);margin:8px 0 18px}
@@ -43,7 +66,7 @@ button{font:inherit}
   .hero img{position:relative;display:block;width:100%;max-width:none;height:auto;aspect-ratio:4/3;animation:none;transform:none;z-index:0}
   .hero::before{display:none}
   .hero::after{display:none}
-  .hero .wrap{padding-top:28px;padding-bottom:48px;background:linear-gradient(var(--bg),var(--bg))}
+  .hero .wrap{padding-top:28px;padding-bottom:20px;background:linear-gradient(var(--bg),var(--bg))}
 }
 </style>
 <header class="hero">
@@ -53,13 +76,13 @@ button{font:inherit}
     <h1>Hell<br>Week</h1>
     <p class="tagline">Seven days. No pads. No mercy.</p>
     <p class="cast">Starring <b>Max Ferreira</b> · with <b>Javier Ferreira</b></p>
-    <button class="play" id="play" type="button" aria-controls="screen"><i aria-hidden="true"></i><span>Watch the trailer</span></button>
+    <button class="play" id="play" type="button" aria-controls="intro"><i aria-hidden="true"></i><span>Watch the trailer again</span></button>
   </div></div>
 </header>
 
 <style>
-.reviews{padding:44px 0 36px;border-bottom:1px solid var(--line)}
-.reviews .k{text-align:center;color:var(--coral);font-weight:800;font-size:14px;letter-spacing:.08em;margin-bottom:26px}
+.reviews{padding:20px 0 36px;border-bottom:1px solid var(--line)}
+.reviews .k{text-align:center;color:var(--coral);font-weight:800;font-size:14px;letter-spacing:.08em;margin-bottom:20px}
 .quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;max-width:1000px;margin:0 auto}
 .quotes figure{margin:0;text-align:center;position:relative;padding:0 34px}
 .quotes figure::before,.quotes figure::after{content:"";position:absolute;top:6px;bottom:6px;width:22px;border:2px solid var(--sand);opacity:.35}
@@ -80,21 +103,7 @@ button{font:inherit}
   </div>
 </section>
 
-<style>
-#screen{display:none;padding:40px 0 30px}
-#screen.on{display:block}
-.frame{background:#000;border-radius:8px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)}
-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
-.skip{margin-top:16px;text-align:right}
-.skip button{background:none;border:0;color:var(--soft);cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:15px}
-.skip button:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
-</style>
-<section id="screen" aria-label="Trailer">
-  <div class="wrap">
-    <div class="frame"><video id="vid" src="trailer.mp4" controls playsinline preload="metadata"></video></div>
-    <div class="skip"><button id="skip" type="button">Skip to your ticket</button></div>
-  </div>
-</section>
+
 
 <style>
 #ticket{display:none;padding:50px 0 80px}
@@ -120,7 +129,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .bars{height:46px;background:repeating-linear-gradient(90deg,#1c1d12 0 3px,transparent 3px 5px,#1c1d12 5px 6px,transparent 6px 10px,#1c1d12 10px 14px,transparent 14px 16px);opacity:.85}
 @media(max-width:760px){.tix{grid-template-columns:minmax(0,1fr)}.tix::before,.tix::after{display:none}.stub{border-left:0;border-top:2px dashed #c9bc9c;flex-direction:row;flex-wrap:wrap;justify-content:space-around;align-items:center}.bars{width:100%}.main{padding:28px 22px}.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="ticket" aria-label="Your ticket">
+<section id="ticket" class="on" aria-label="Your ticket">
   <div class="wrap">
     <div class="kicker">This is real. You're going.</div>
     <h2 class="lead">Your ticket</h2>
@@ -156,7 +165,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .close{text-align:center;font-family:Oswald,sans-serif;font-weight:500;font-size:clamp(26px,4vw,40px);margin-top:70px}
 @media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="about" aria-label="What the week is">
+<section id="about" class="on" aria-label="What the week is">
   <div class="wrap">
     <div class="feat">
       <div><h3>The coaching</h3><p>A team of nine qualified coaches for no more than fourteen guests a week. In the water, on video and in theory sessions. Nowhere to hide.</p></div>
@@ -170,18 +179,21 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 <script>
 {
 const $ = (id) => document.getElementById(id);
-const vid = $('vid'), screen = $('screen'), ticket = $('ticket'), about = $('about');
-const showTicket = () => {
-  ticket.classList.add('on'); about.classList.add('on');
-  ticket.scrollIntoView({ behavior: 'smooth', block: 'start' });
+const vid = $('vid'), intro = $('intro');
+const play = () => {
+  intro.classList.remove('out'); intro.style.display = ''; document.body.classList.add('intro');
+  intro.classList.add('playing'); vid.currentTime = 0; vid.controls = false;
+  const p = vid.play(); if (p && p.catch) p.catch(() => { vid.controls = true; });
 };
-$('play').addEventListener('click', () => {
-  screen.classList.add('on');
-  screen.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  const p = vid.play(); if (p && p.catch) p.catch(() => {});
-});
-vid.addEventListener('ended', showTicket);
-$('skip').addEventListener('click', () => { vid.pause(); showTicket(); });
+const finish = () => {
+  vid.pause(); intro.classList.add('out'); document.body.classList.remove('intro');
+  window.scrollTo(0, 0);
+  setTimeout(() => { intro.style.display = 'none'; intro.classList.remove('playing'); }, 950);
+};
+$('start').addEventListener('click', play);
+$('play').addEventListener('click', play);
+$('skipit').addEventListener('click', finish);
+vid.addEventListener('ended', finish);
 const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const d = Math.round((new Date(2027, 3, 24) - today) / 864e5);
 if (d > 0) { $('days').textContent = d; $('dlabel').textContent = d === 1 ? 'day to go' : 'days to go'; }
