@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Para Chloe</title>
+<meta name="google" content="notranslate">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#216b8e">
 <style>
@@ -140,7 +141,7 @@ function to(goal,ms,f=soft){
   return new Promise(done=>tweens.add({goal,from:{...F},t0:performance.now(),ms,f,done}));
 }
 let W,H,S;
-function size(){ const d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0); S=Math.min(W/540,H/900); }
+function size(){ const d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0); S=Math.min(W/540,H/900); $('reply').style.top=Math.min(H*.22,H*.615-325*S-46)+'px'; }
 addEventListener('resize',size); size();
 
 // A petal outline, blended between furled and open
