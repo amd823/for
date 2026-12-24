@@ -123,7 +123,7 @@ header p{font:clamp(16px,2.4vw,21px)/1.35 "Special Elite",monospace;margin:18px 
     <h2 id="nowName">&nbsp;</h2>
     <p id="nowLine">Nothing playing yet.</p>
     <div class="bar"><i id="prog"></i></div>
-    <button class="stop" id="stop" hidden>Lift the needle</button>
+    <button class="stop" id="pause" hidden>Pause</button> <button class="stop" id="stop" hidden>Lift the needle</button>
   </div>
 </section>
 
@@ -180,7 +180,7 @@ const kids=[
 const $=i=>document.getElementById(i);
 const root=document.documentElement;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let played=new Set(),cur=null,busy=false,audio=null,ctx=null,synth=null,t0=0,dur=0,raf=0,revealed=false;
+let paused=false,pausedAt=0,played=new Set(),cur=null,busy=false,audio=null,ctx=null,synth=null,t0=0,dur=0,raf=0,revealed=false;
 
 const initial=k=>k.bonus?"80":k.name[0];
 function vinyl(k,extra=""){
@@ -253,7 +253,7 @@ async function play(id){
  fly.remove();
  cur=k;draw();
  $("nowName").textContent=k.bonus?"One more record":k.name;
- $("nowLine").textContent=k.line;$("stop").hidden=false;
+ $("nowLine").textContent=k.line;$("stop").hidden=false;$("pause").hidden=false;$("pause").textContent="Pause";paused=false;
  root.style.setProperty("--glow",".75");
  $("arm").style.transform="rotate(18deg)";
  await wait(1000);
@@ -281,6 +281,8 @@ function stop(quiet){
  if(synth){synth.stop();synth=null}
  cancelAnimationFrame(raf);
  cur=null;dur=0;
+ if(paused&&ctx)try{ctx.resume()}catch(e){}
+ paused=false;$("slot").style.animationPlayState="";$("pause").hidden=true;
  $("arm").style.transform="rotate(0deg)";
  const slot=$("slot");slot.classList.remove("spin","on");
  draw();
@@ -318,6 +320,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").hidden)closeCard
 
 function loop(){
  const k=cur;if(!k)return;
+ if(paused){raf=requestAnimationFrame(loop);return}
  let p=0;
  if(audio&&audio.duration&&!synth)p=audio.currentTime/audio.duration;
  else if(synth&&dur){p=Math.min(1,(performance.now()-t0)/1000/dur);if(p>=1){finish(k);return}}
@@ -338,6 +341,22 @@ if(!reduce)requestAnimationFrame(drift);
 
 $("crate").addEventListener("click",e=>{const b=e.target.closest(".sleeve");if(b)play(b.dataset.id)});
 $("stop").addEventListener("click",()=>{if(!busy)stop()});
+$("pause").addEventListener("click",()=>{
+ if(!cur||busy)return;
+ paused=!paused;
+ if(paused){
+  if(audio&&!synth)audio.pause();
+  if(synth&&ctx)try{ctx.suspend()}catch(e){}
+  pausedAt=performance.now();
+  $("slot").style.animationPlayState="paused";
+  $("pause").textContent="Play";
+ }else{
+  if(audio&&!synth)audio.play().catch(()=>{});
+  if(synth&&ctx){try{ctx.resume()}catch(e){};t0+=performance.now()-pausedAt}
+  $("slot").style.animationPlayState="";
+  $("pause").textContent="Pause";
+ }
+});
 
 function start(d){
  if(d&&Array.isArray(d.played))played=new Set(d.played);
