@@ -228,8 +228,8 @@ async function play(id){
  if(!k)return;
  if(k.bonus&&!allDone()){openLast();return}
  if(!k.bonus)played.add(k.id);
+ if(k.bonus){if(play.q)return;play.q=1;while(busy)await wait(100);play.q=0;openCard();return}
  if(busy||(cur&&cur.id===id))return;
- if(k.bonus){openCard();return}
  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();}catch(e){}
  if(cur)await stop(true);
  if(busy)return;
