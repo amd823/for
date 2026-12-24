@@ -230,9 +230,10 @@ async function play(id){
  if(!k.bonus)played.add(k.id);
  if(busy||(cur&&cur.id===id))return;
  if(k.bonus){openCard();return}
- busy=true;
  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();}catch(e){}
- if(cur)stop(true);
+ if(cur)await stop(true);
+ if(busy)return;
+ busy=true;
  const btn=document.querySelector(`.sleeve[data-id="${id}"]`);
  const inner=btn.querySelector(".vinyl");
  inner.classList.add("out");
@@ -281,7 +282,7 @@ function finish(k){
  stop();
 }
 
-function stop(quiet){
+async function stop(quiet){
  const prev=cur;
  if(audio){audio.pause();audio=null}
  if(synth){synth.stop();synth=null}
@@ -290,10 +291,38 @@ function stop(quiet){
  if(paused&&ctx)try{ctx.resume()}catch(e){}
  paused=false;$("slot").style.animationPlayState="";$("pause").hidden=true;$("seek").classList.remove("on");
  $("arm").style.transform="rotate(0deg)";
- const slot=$("slot");slot.classList.remove("spin","on");
- draw();
- if(prev){const v=document.querySelector(`.sleeve[data-id="${prev.id}"] .vinyl`);if(v){v.classList.add("out");requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.remove("out")))}}
  if(!quiet){$("nowName").innerHTML="&nbsp;";$("nowLine").textContent="";$("prog").style.width="0";$("stop").hidden=true;root.style.setProperty("--glow",".35")}
+ const slot=$("slot");
+ const slideIn=()=>{if(!prev)return;const v=document.querySelector(`.sleeve[data-id="${prev.id}"] .vinyl`);if(v){v.classList.add("out");requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.remove("out")))}};
+ if(prev&&slot.classList.contains("on")&&!reduce){
+  busy=true;
+  /* freeze the record where it is, let the arm lift, then send it home */
+  let ang=0;const m=getComputedStyle(slot).transform.match(/matrix\(([^)]+)\)/);
+  if(m){const [a,b]=m[1].split(",").map(Number);ang=Math.atan2(b,a)*180/Math.PI}
+  slot.classList.remove("spin");slot.style.transform=`rotate(${ang}deg)`;
+  await wait(450);
+  const sl=document.querySelector(`.sleeve[data-id="${prev.id}"] .vinyl`);
+  if(sl){
+   const dr=$("deck").getBoundingClientRect(),s={left:dr.left+dr.width*.12,top:dr.top+dr.height*.12,width:dr.width*.76,height:dr.height*.76};
+   const vr=sl.getBoundingClientRect(),liftTop=vr.top-vr.height*.6;
+   const y0=scrollY,yT=liftTop<10?Math.max(0,y0+liftTop-40):y0;
+   const t={left:vr.left,top:liftTop-(yT-y0),width:vr.width,height:vr.height};
+   if(yT!==y0){const st=performance.now(),D=1000,ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+    const step=n=>{const k=Math.min(1,(n-st)/D);scrollTo(0,y0+(yT-y0)*ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);}
+   const fly=document.createElement("div");fly.className="fly";
+   Object.assign(fly.style,{left:s.left+"px",top:s.top+"px",width:s.width+"px",height:s.height+"px",transform:`rotate(${ang}deg)`});
+   fly.innerHTML=vinyl(prev);loadPhotos(fly);document.body.appendChild(fly);
+   slot.classList.remove("on");slot.style.transform="";
+   const dx=(t.left+t.width/2)-(s.left+s.width/2),dy=(t.top+t.height/2)-(s.top+s.height/2),sc=t.width/s.width;
+   await fly.animate([{transform:`rotate(${ang}deg)`},{transform:`translate(${dx*.5}px,${dy*.55-60}px) scale(${(1+sc)/2}) rotate(${ang/2}deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(${sc})`}],{duration:1000,easing:"cubic-bezier(.45,0,.2,1)",fill:"forwards"}).finished;
+   draw();
+   const v=document.querySelector(`.sleeve[data-id="${prev.id}"] .vinyl`);if(v)v.classList.add("out");
+   fly.remove();
+   await wait(30);if(v)v.classList.remove("out");
+   await wait(500);
+  }else{slot.classList.remove("on");slot.style.transform="";draw();slideIn()}
+  busy=false;
+ }else{slot.classList.remove("spin","on");draw();slideIn()}
  window.claude?.hot?.snapshot?.(()=>({played:[...played],revealed}));
 }
 
@@ -308,8 +337,8 @@ function openLast(){
 function showReveal(){revealed=true}
 {const im=$("realImg");im.addEventListener("error",()=>im.remove(),{once:true});im.src="photos/turntable.jpg";}
 async function openCard(){
+ if(cur)await stop();
  busy=true;
- if(cur)stop();
  const inner=document.querySelector('.sleeve[data-id="all"] .vinyl');
  inner.classList.add("out");
  await wait(500);
