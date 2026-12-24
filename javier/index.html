@@ -75,7 +75,7 @@ header p{font:clamp(16px,2.4vw,21px)/1.35 "Special Elite",monospace;margin:18px 
 <header>
   <div class="sign"><h1>The Javotsan <em>Collection</em></h1></div>
   <p class="hits">Our greatest hits</p>
-  <p class="pick">Choose a record.</p>
+  <p class="pick">Tap a record to play.</p>
 </header>
 
 <div class="crate"><div id="crate" style="display:contents"></div></div>
@@ -189,13 +189,13 @@ function loadPhotos(scope){
  scope.querySelectorAll("img[data-src]").forEach(im=>{im.addEventListener("error",()=>im.remove(),{once:true});im.src=im.dataset.src;im.removeAttribute("data-src")});
 }
 const preview=()=>location.hash==="#preview";
-const allDone=()=>true; /* card is never locked */
+const allDone=()=>kids.filter(k=>!k.bonus).every(k=>played.has(k.id));
 addEventListener("hashchange",()=>draw());
 function draw(){
  const done=allDone();
  $("crate").innerHTML=kids.map(k=>{
   const locked=k.bonus&&!done,isCur=cur&&cur.id===k.id;
-  const stk=locked?["Locked","w"]:isCur?["Now playing","g"]:k.bonus?["Open me last","p"]:null;
+  const stk=locked?["Play all 3 first","w"]:isCur?["Now playing","g"]:k.bonus?["Open me last","p"]:null;
   return `<button class="sleeve${locked?" locked":""}${isCur?" playing":""}" data-id="${k.id}" aria-label="${k.name}${k.side?", "+k.side:""}${locked?", locked":""}">
    ${vinyl(k,isCur?"gone":"")}<div class="jk" style="--jc:${k.jc}">${k.bonus?`<img class="cv wide" alt="" data-src="photos/all.jpg">`:`<img class="cv" alt="" data-src="photos/${k.id}.jpg"><i class="sh"></i>`}<b>${k.name}</b>${k.side?`<small>${k.side}</small>`:""}${stk&&k.bonus?`<span class="stk ${stk[1]}">${stk[0]}</span>`:""}</div>${stk&&!k.bonus?`<span class="stk ${stk[1]}">${stk[0]}</span>`:""}</button>`;
  }).join("");
@@ -250,7 +250,7 @@ async function play(id){
  slot.innerHTML=vinyl(k);loadPhotos(slot);
  slot.classList.add("on");
  fly.remove();
- cur=k;draw();
+ cur=k;played.add(k.id);draw();
  $("nowName").textContent=k.bonus?"One more record":k.name;
  $("nowLine").textContent=k.line;$("stop").hidden=false;$("pause").hidden=false;$("pause").textContent="Pause";paused=false;
  root.style.setProperty("--glow",".75");
