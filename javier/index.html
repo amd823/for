@@ -121,7 +121,7 @@ header p{font:clamp(16px,2.4vw,21px)/1.35 "Special Elite",monospace;margin:18px 
   </div>
   <div class="now">
     <h2 id="nowName">&nbsp;</h2>
-    <p id="nowLine">Nothing playing yet.</p>
+    <p id="nowLine"></p>
     <div class="bar"><i id="prog"></i></div>
     <button class="stop" id="pause" hidden>Pause</button> <button class="stop" id="stop" hidden>Lift the needle</button>
   </div>
@@ -286,7 +286,7 @@ function stop(quiet){
  const slot=$("slot");slot.classList.remove("spin","on");
  draw();
  if(prev){const v=document.querySelector(`.sleeve[data-id="${prev.id}"] .vinyl`);if(v){v.classList.add("out");requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.remove("out")))}}
- if(!quiet){$("nowName").innerHTML="&nbsp;";$("nowLine").textContent=played.size?"Pick another.":"Nothing playing yet.";$("prog").style.width="0";$("stop").hidden=true;root.style.setProperty("--glow",".35")}
+ if(!quiet){$("nowName").innerHTML="&nbsp;";$("nowLine").textContent="";$("prog").style.width="0";$("stop").hidden=true;root.style.setProperty("--glow",".35")}
  window.claude?.hot?.snapshot?.(()=>({played:[...played],revealed}));
 }
 
